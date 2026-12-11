@@ -1,10 +1,13 @@
-# Yosuke Sakamoto AI-Assisted Portfolio
+# 坂本陽介｜Webアプリ・業務自動化のポートフォリオ
 
-自社の業務から生まれた制作と、公開用デモを分けて紹介するポートフォリオです。2026年11月3日に、チャット、記事公開自動化、Job Radar、MT5移植・EA、水鏡相場録、動画分析、Windowsキャプチャの7件を中心に再構成しました。AIエージェントの設計・実装・検証支援を使った開発であり、LLM APIの製品組み込みやモデル学習の経験としては記載しません。
+相場の過去検証、仲間と使うチャット、動画制作など、自分の仕事に必要な道具を作り、使いながら直してきました。制作物ごとの担当範囲と確かめた動作を、公開できるサンプルで紹介しています。
 
-## Live Demo
+[ポートフォリオを見る](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/) · [YouTube制作・公開予約の実装記録](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#youtube-production)
 
-- [Portfolio](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/)
+**2026年12月11日更新。** 台本から映像を作る自動化と、本人が採用した動画をYouTube Studioで投稿・予約して反映を確かめる工程を追加しました。トップページで字幕と図解の無音サンプルを再生できます。
+
+## 公開デモ
+
 - [Relay | 業務依頼管理](https://sakamoto-relay-ops.sukekyu82.chatgpt.site/)
 - [余白カフェ予約デモ](https://yohaku-cafe-reservation.sukekyu82.chatgpt.site)
 - [FX Trade Analytics](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/projects/fx-trade-analytics/)
@@ -22,25 +25,27 @@ Portfolio、FX分析、求人整理は、許可した静的ファイルだけを
 node --test projects/fx-trade-analytics/tests/analytics-core.test.js projects/remote-job-triage-demo/tests/demo.test.cjs scripts/pages.test.mjs
 ```
 
-2026年11月10日、本人の最新確認に合わせて経歴紹介を訂正し、協働への考え方と「過去検証ツール」「売買ルールのEA化」の表現を更新しました。制作物の検証日時は個別の根拠に記載しています。
-
-## Recent project case studies
+## 自社・個人開発の記録
 
 [実装と検証の記録](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/)に、匿名化した説明のみを掲載します。
 
 | 制作物 | 整理時点の状態 | 主な内容 |
 | --- | --- | --- |
+| YouTube動画の制作・公開予約 | 制作・投稿に使用中 | Python・Pillow・FFmpegで音声、字幕、図解を映像化。本人の確認後、AIエージェントがStudioで投稿・予約し、予約状態と日時を再確認 |
 | 学び場 | 利用・改善中 | 仲間とのやり取りに使っているチャット。招待、部屋ごとの閲覧権限、検索、PC停止中の一時受付 |
 | 記事公開の自動化 | 自社運用 | 保存検知、重複防止、公開、通知、履歴 |
 | Job Radar | 本人利用・改善中 | Gmail読取専用接続、公開API、条件整理、更新状態管理 |
 | MT5移植・EA | テスター検証中 | MQL5とPythonの別実装の比較、指標の設定保持 |
 | 水鏡相場録 | 本人が利用・改善中 | 1分足・5分足・30分足・4時間足などの4画面リプレイ、仮想注文、損益集計、データ別の保存・再開 |
 | YouTube分析 | 実APIの読取・表示を確認 | OAuth、集計、欠測表示、ルールベース分析 |
-| Windowsキャプチャ | 本人が利用・改善中 | 撮影、注釈、Undo/Redo、録画、ファイルドラッグ |
+| 写楽 | 本人が利用・改善中 | 撮影・録画、注釈の保存と再編集、撮影履歴からのドラッグ |
+| 兆し | 本人用のWebアプリ | TypeScript・React・Next.jsで年運・月運を一覧化。節入りの境目を確認し、2027年の計算結果84件を資料と照合 |
 
 私的なブランド名、サービスURL、実際の会話、利用者データ、業務画面、原本コードは追加しません。図は公開用の構成図であり、実際の画面を装ったものではありません。利用状況と技術的な確認範囲を分け、未確認の項目は詳細ページで説明します。
 
-## Public sample images
+## 公開用のサンプル素材
+
+- `assets/youtube-workflow-demo.mp4` と `assets/youtube-workflow-poster.webp` は、公開用にPython・Pillow・FFmpegで作成した約7秒の無音動画と先頭画像です。架空の受付フローを使い、字幕と図の切り替わりを示します。
 
 - `assets/chat-sample.jpg`: 「学び場」のHTMLとCSSを使い、架空の3部屋と仲間同士の会話を表示して撮影した画面です。
 - `assets/capture-sample.png`: 実際のWindowsアプリの描画処理で、合成画像と注釈を画面外描画したプレビュー。既存の撮影履歴は使用していません。

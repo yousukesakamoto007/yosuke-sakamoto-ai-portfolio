@@ -16,7 +16,7 @@ test('deployment contains only reviewed static runtime files', () => {
 
 test('links and assets resolve within the GitHub Pages project subpath', () => {
   for (const file of publicFiles.filter(file => file.endsWith('.html'))) {
-    for (const [, reference] of content(file).matchAll(/(?:href|src)=["']([^"']+)["']/g)) {
+    for (const [, reference] of content(file).matchAll(/(?:href|src|poster)=["']([^"']+)["']/g)) {
       if (/^https:\/\//.test(reference)) continue;
       assert.ok(!reference.startsWith('/'), `Root-relative URL in ${file}: ${reference}`);
       const target = new URL(reference, new URL(file, base));

@@ -9,6 +9,9 @@ export const output = join(root, '_site');
 export const publicFiles = Object.freeze([
   'index.html',
   'assets/portfolio.css',
+  'assets/home.css',
+  'assets/youtube-workflow-demo.mp4',
+  'assets/youtube-workflow-poster.webp',
   'assets/chat-sample.jpg',
   'assets/capture-sample.png',
   'assets/mizukagami-sample.jpg',
