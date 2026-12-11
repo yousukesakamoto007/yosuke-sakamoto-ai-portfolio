@@ -11,7 +11,9 @@ const content = file => readFileSync(join(output, file), 'utf8');
 test('deployment contains only reviewed static runtime files', () => {
   assert.deepEqual(listFiles(output), [...publicFiles, '.nojekyll'].sort());
   for (const file of publicFiles) assert.ok(statSync(join(output, file)).size > 0);
-  assert.ok(publicFiles.reduce((bytes, file) => bytes + statSync(join(output, file)).size, 0) < 1_100_000);
+  assert.ok(publicFiles.reduce((bytes, file) => bytes + statSync(join(output, file)).size, 0) < 1_230_000);
+  const video = 'assets/video-documents-sample.mp4';
+  assert.ok(statSync(join(output, video)).size < 110_000);
 });
 
 test('links and assets resolve within the GitHub Pages project subpath', () => {

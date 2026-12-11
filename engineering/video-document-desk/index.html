@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="スマホで撮った書類を日本語OCRで読み、確認と送付準備を行うWindowsアプリの試作。架空の領収書・一般書類による動作確認。">
+  <title>動画書類デスク | 坂本陽介</title>
+  <link rel="stylesheet" href="../../assets/portfolio.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="wrap header">
+    <a class="brand" href="../../">YOSUKE SAKAMOTO</a>
+    <nav class="nav" aria-label="メインナビゲーション"><a href="../../#works">制作実績</a><a href="../../#demos">動くデモ</a><a href="../../#career">経歴</a></nav>
+  </header>
+  <main id="main" class="wrap">
+    <a class="back" href="../../#works">← 制作実績へ</a>
+    <section class="case-hero" aria-labelledby="case-title">
+      <p class="eyebrow">Windowsアプリの試作 ／ 2026.12.11</p>
+      <h1 id="case-title">動画書類デスク</h1>
+      <p class="lead">領収書や書類を続けて撮った動画を、確認と送付準備に使える一覧に変えます。日付や金額の読取箇所を原本で確かめ、判断した分だけを取引先・月別に出力できます。</p>
+    </section>
+    <section class="case" aria-labelledby="proof-title">
+      <header class="case-head"><h2 id="proof-title">架空の書類で確認したこと</h2></header>
+      <div class="case-grid">
+        <div>
+          <p>Windowsのローカル受信フォルダーに動画を置き、日本語OCRで領収書4件と作業報告書1件を取り込みました。同じ領収書が動画に再登場しても1件になり、金額の記載がない領収書は要確認に残りました。</p>
+          <p>経費を確定して取引先別にExcel、Wordの送付明細、添付付きの未送信メールを生成しました。訂正後に生成し直すと、添付のExcelにも1,280円から1,300円への訂正が反映されました。保護を設定した取引先では、添付ZIPの開封にパスワードが必要なことも確認しました。</p>
+        </div>
+        <figure style="margin:0">
+          <video controls playsinline preload="none" width="640" height="480" style="display:block;width:100%;height:auto;background:#243b44"
+                 poster="../../assets/video-documents-poster.webp" aria-label="動作確認に使った架空書類の無音動画">
+            <source src="../../assets/video-documents-sample.mp4" type="video/mp4">
+          </video>
+          <figcaption class="subtle">動作確認に使用した架空書類の見本。約12秒、無音。</figcaption>
+        </figure>
+      </div>
+      <p class="boundary"><strong>実機設定が必要な工程</strong><br>iPhone・Androidからの転送には、スマホとPCで同期先の設定が必要です。今回はスマホ、OneDriveアカウント、メールアプリとの接続・実送信は行っていません。</p>
+    </section>
+  </main>
+  <footer class="wrap footer"><p>© 坂本陽介</p><a href="../../">ポートフォリオへ</a></footer>
+</body>
+</html>
