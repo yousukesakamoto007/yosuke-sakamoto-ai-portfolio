@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -95,6 +96,23 @@ test('sample image formats and HTML dimensions match reviewed assets', () => {
       assert.match(tag, /alt="[^"]+"/);
       assert.match(tag, /width="\d+"/);
       assert.match(tag, /height="\d+"/);
+    }
+  }
+});
+
+test('each portfolio screenshot has the same current image in both pages and enlargement links', () => {
+  for (const name of ['chat-sample.jpg', 'capture-sample.png', 'mizukagami-sample.jpg']) {
+    const bytes = readFileSync(join(output, 'assets', name));
+    const revision = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+    for (const page of ['index.html', 'engineering/product-work/index.html']) {
+      const references = [...content(page).matchAll(/(href|src)="([^"]+)"/g)]
+        .map(([, attribute, value]) => ({ attribute, url: new URL(value, new URL(page, base)) }))
+        .filter(({ url }) => url.pathname === base.pathname + 'assets/' + name);
+      assert.ok(references.some(ref => ref.attribute === 'src'), `No image for ${name} in ${page}`);
+      assert.ok(references.some(ref => ref.attribute === 'href'), `No enlargement link for ${name} in ${page}`);
+      for (const { url } of references) {
+        assert.equal(url.searchParams.get('v'), revision, `Update the screenshot revision for ${name} in ${page}`);
+      }
     }
   }
 });
