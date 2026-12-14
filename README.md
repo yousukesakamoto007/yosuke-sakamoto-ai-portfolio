@@ -32,7 +32,7 @@ node --test projects/fx-trade-analytics/tests/analytics-core.test.js projects/re
 | 制作物 | 整理時点の状態 | 主な内容 |
 | --- | --- | --- |
 | YouTube動画の制作・公開予約 | 制作・投稿に使用中 | Python・Pillow・FFmpegで音声、字幕、図解を映像化。本人の確認後、AIエージェントがStudioで投稿・予約し、予約状態と日時を再確認 |
-| 学び場 | 利用・改善中 | 仲間との会話に使うチャット。引用返信、ピン留め、検索、端末への履歴保存、PC復帰後の投稿取り込み |
+| 学び場 | 利用・改善中 | 仲間との会話に使うチャット。引用返信、ピン留め、検索、ZIP添付、端末への履歴保存、PC復帰後の投稿取り込み |
 | [動画書類デスク](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/video-document-desk/) | 架空書類で検証 | 撮影した領収書の確認、取引先別の集計、送付用下書きの作成 |
 | 記事公開の自動化 | 自社運用 | 保存検知、重複防止、公開、通知、履歴 |
 | Job Radar | 本人利用・改善中 | Gmail読取専用接続、公開API、条件整理、更新状態管理 |
@@ -51,7 +51,7 @@ node --test projects/fx-trade-analytics/tests/analytics-core.test.js projects/re
 
 - `assets/youtube-workflow-demo.mp4` と `assets/youtube-workflow-poster.webp` は、公開用にPython・Pillow・FFmpegで作成した約7秒の無音動画と先頭画像です。架空の受付フローを使い、字幕と図の切り替わりを示します。
 
-- `assets/chat-sample.jpg`: 現行の「学び場」を独立した架空データで起動し、Chromeで撮影しました。3つの部屋、制作ノートでの引用返信、ピン留め、端末への保存状態が見られます。表示名と会話は公開用の見本です。
+- `assets/chat-sample.jpg`: 現行の「学び場」を独立した架空データで起動し、Chromeで撮影しました。3つの部屋、制作ノートでの引用返信、ピン留め、端末への保存状態が見られます。表示名と会話は公開用の見本です。詳細ページにはZIP添付の架空の表示例も掲載しています。
 - `assets/capture-sample.png`: 現行のWindowsアプリの描画処理で、合成画像に連続矢印と編集ハンドルを表示したプレビュー。背景と注釈は公開用サンプルです。
 
 - `assets/mizukagami-sample.jpg`: 水鏡相場録の独立した合成デモをChromeで確認した画面。2026年12月11日に現行の4画面を撮影しました。1分足・5分足には移動平均線、30分足にはRSI、4時間足にはボリンジャーバンドを表示しています。画面の資産や価格は実際の取引・運用成績ではありません。
