@@ -4,6 +4,8 @@
 
 [ポートフォリオを見る](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/) · [YouTube制作・公開予約の実装記録](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#youtube-production)
 
+**2026年12月15日更新。** [水鏡相場録を作ったきっかけ](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#mizukagami)と、検証中のチャートに先の値動きを表示しない工夫を追記しました。
+
 **2026年12月11日更新。** [学び場の現行画面](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#chat)を架空の会話で撮影し、引用返信と端末に保存した履歴の説明を更新しました。すみかマップ、買い物スコープ、世界時計も追加しました。 台本から映像を作る自動化と、本人が採用した動画をYouTube Studioで投稿・予約して反映を確かめる工程を追加しました。トップページで字幕と図解の無音サンプルを再生できます。
 
 ## 公開デモ
@@ -37,7 +39,7 @@ node --test projects/fx-trade-analytics/tests/analytics-core.test.js projects/re
 | 記事公開の自動化 | 自社運用 | 保存検知、重複防止、公開、通知、履歴 |
 | Job Radar | 本人利用・改善中 | Gmail読取専用接続、公開API、条件整理、更新状態管理 |
 | MT5移植・EA | テスター検証中 | MQL5とPythonの別実装の比較、指標の設定保持 |
-| 水鏡相場録 | 本人が利用・改善中 | 1分足・5分足・30分足・4時間足などの4画面リプレイ、仮想注文、損益集計、データ別の保存・再開 |
+| 水鏡相場録 | 本人が利用・改善中 | MT4やMT5を起動せず、日付を選んですぐにドル円の仮想売買を開始。4画面での再生、損益集計、検証記録の保存・再開 |
 | YouTube分析 | 実APIの読取・表示を確認 | OAuth、集計、欠測表示、ルールベース分析 |
 | 写楽 | 本人が利用・改善中 | 撮影・録画、注釈の保存と再編集、撮影履歴からのドラッグ |
 | 兆し | 本人用のWebアプリ | TypeScript・React・Next.jsで年運・月運を一覧化。節入りの境目を確認し、2027年の計算結果84件を資料と照合 |
