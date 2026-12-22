@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="坂本陽介の開発ポートフォリオ。YouTube動画の制作・公開予約、仲間と使うチャット、FXの過去検証ツールなど、日々の仕事で作って使ってきたものを紹介します。">
-  <meta name="portfolio-version" content="portfolio-20261215-mizukagami">
+  <meta name="description" content="坂本陽介の開発ポートフォリオ。YouTube動画の制作・公開予約、仲間と使うチャット、FXの過去検証ツール、文字起こしアプリなど、日々の仕事で作って使ってきたものを紹介します。">
+  <meta name="portfolio-version" content="portfolio-20261222-amanecho">
   <title>坂本陽介 | Webアプリ・業務自動化のポートフォリオ</title>
-  <link rel="stylesheet" href="./assets/portfolio.css">
-  <link rel="stylesheet" href="./assets/home.css">
+  <link rel="stylesheet" href="./assets/portfolio.css?v=20261222">
+  <link rel="stylesheet" href="./assets/home.css?v=20261222">
 </head>
 <body class="portfolio">
 <a class="skip" href="#main">本文へ移動</a>
@@ -51,6 +51,19 @@
         <a href="./assets/capture-sample.png?v=3f2e3cb843a3" aria-label="写楽のサンプル画面を拡大"><img src="./assets/capture-sample.png?v=3f2e3cb843a3" width="1280" height="850" alt="架空の画像に描いた連続矢印を選択し、曲がり角と編集枠を表示した写楽" loading="lazy"></a>
         <div><h3>写楽</h3><p>画面を撮って矢印や文字を添え、そのまま相手に渡せるWindowsアプリです。「ここの説明を変えたい」ときは、履歴から保存済みの注釈を開き直せます。</p><a class="text-link" href="./engineering/product-work/#capture">撮影・注釈の再編集 →</a></div>
       </article>
+      <article id="amanecho" class="gallery-item gallery-pair">
+        <div><h3>天音帖（あまねちょう）</h3><p>話しているそばから文字を確認し、後で要点と元の発言を読み返したくて作った、日本語の文字起こしアプリです。録音を止めると、文字起こしの全文と要約が保存されます。</p><a class="text-link" href="./engineering/product-work/#amanecho">文字起こし・要約と履歴の検索 →</a></div>
+        <div class="screen-pair">
+          <figure class="screen-sample">
+            <a href="./assets/amanecho-live.webp?v=b7587adb392a" aria-label="天音帖の録音中のサンプル画面を拡大"><img src="./assets/amanecho-live.webp?v=b7587adb392a" width="564" height="796" loading="lazy" decoding="async" alt="天音帖の録音画面。天照大神と日輪の絵の下に、会議の開始時刻が文字になって表示されている"></a>
+            <figcaption><strong>録音中の文字起こし</strong><span>合成音声で話した言葉が、その場で文字になります。</span></figcaption>
+          </figure>
+          <figure class="screen-sample">
+            <a href="./assets/amanecho-history.webp?v=d9873ff602e4" aria-label="天音帖の履歴のサンプル画面を拡大"><img src="./assets/amanecho-history.webp?v=d9873ff602e4" width="940" height="660" loading="lazy" decoding="async" alt="天音帖の履歴画面。保存したメモを検索し、選んだメモの要約と全文を読み返せる"></a>
+            <figcaption><strong>保存メモの検索</strong><span>「会議」で検索して、開始時刻を要約と全文の両方で確認できます。</span></figcaption>
+          </figure>
+        </div>
+      </article>
     </div>
   </section>
   <section id="works" class="section" aria-labelledby="works-title">
@@ -69,7 +82,7 @@
       <div><dt><a href="./engineering/product-work/#sumika">すみかマップ</a></dt><dd>自分で登録した土地や家を地図で探し、気になる3件の価格と面積を並べて比較。<small>JavaScript、地理院タイル、ブラウザ内保存</small></dd></div>
       <div><dt><a href="./engineering/product-work/#shopping">買い物スコープ</a></dt><dd>同じ容量にそろえて商品を比較。送料が確認できたものだけで送料込みの順位を表示。<small>TypeScript、React、Next.js互換フレームワーク</small></dd></div>
       <div><dt><a href="./engineering/product-work/#world-clock">世界時計ミニウィジェット</a></dt><dd>日本・ロンドン・ニューヨークの日付と時刻を、Windowsの片隅に表示。<small>Python、tkinter、Windowsのタイムゾーン情報</small></dd></div>
-      <div><dt>文字起こしツール</dt><dd></dd></div>
+      <div><dt><a href="./engineering/product-work/#amanecho">文字起こし・要約「天音帖（あまねちょう）」</a></dt><dd>日本語の録音を文字にし、要約と全文を保存。日付やキーワードでメモを検索できます。<small>C#、WPF、Python、faster-whisper、ローカルLLM</small></dd></div>
     </dl>
   </section>
   <section id="demos" class="section" aria-labelledby="demos-title"><div class="section-head"><h2 id="demos-title">その場で試せるデモ</h2><p>架空の依頼や取引データで、画面の使い勝手を試せます。</p></div><div class="demos"><article class="demo"><h3>Relay / 業務依頼管理</h3><p>依頼の保存、更新競合、二重送信、変更履歴。閲覧はログイン不要。本人用データの保存にはChatGPTログインが必要です。</p><div class="links"><a href="https://sakamoto-relay-ops.sukekyu82.chatgpt.site/" target="_blank" rel="noreferrer">アプリを試す ↗</a><a href="./engineering/relay/">設計・検証記録 →</a></div></article><article class="demo"><h3>余白 / カフェ予約</h3><p>架空店舗の予約、本人の予約一覧、取消。閲覧はログイン不要。予約の保存にはChatGPTログインが必要です。</p><a href="https://yohaku-cafe-reservation.sukekyu82.chatgpt.site" target="_blank" rel="noreferrer">予約アプリを試す ↗</a></article><article class="demo"><h3>FX取引分析</h3><p>サンプル取引の損益・勝率・最大ドローダウンを期間別に比較。CSVはブラウザ内で処理し、サーバーへ送りません。</p><a href="./projects/fx-trade-analytics/">サンプルで分析する →</a></article><article class="demo"><h3>求人条件の整理</h3><p>匿名サンプルで条件の絞り込み、判定理由、応募済み表示を操作できます。Job Radar本体の収集・同期機能は含まない旧版の公開デモです。</p><a href="./projects/remote-job-triage-demo/">条件を絞ってみる →</a></article></div></section>
@@ -80,6 +93,6 @@
     <p>仲間と使うチャットを作り、そこで会話が続いていくのを見たときは、自分の道具ができたときとはまた違ったうれしさがありました。これからは使う方の話を聞きながら、チームで一緒に作る仕事に腰を据えたいと思っています。</p></div>
   </section>
 </main>
-<footer class="wrap footer"><p>坂本 陽介 ／ 更新日 <time datetime="2026-12-15">2026年12月15日</time></p><a href="https://github.com/yousukesakamoto007/yosuke-sakamoto-ai-portfolio">ポートフォリオのGitHub ↗</a></footer>
+<footer class="wrap footer"><p>坂本 陽介 ／ 更新日 <time datetime="2026-12-22">2026年12月22日</time></p><a href="https://github.com/yousukesakamoto007/yosuke-sakamoto-ai-portfolio">ポートフォリオのGitHub ↗</a></footer>
 </body>
 </html>

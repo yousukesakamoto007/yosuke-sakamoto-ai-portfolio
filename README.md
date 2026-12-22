@@ -4,6 +4,8 @@
 
 [ポートフォリオを見る](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/) · [YouTube制作・公開予約の実装記録](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#youtube-production)
 
+**2026年12月22日更新。** [天音帖（あまねちょう）](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#amanecho)を追加しました。日本語の文字起こし・要約のWindowsアプリを、合成音声による録音中の画面と保存したメモの検索画面で紹介しています。
+
 **2026年12月15日更新。** [水鏡相場録を作ったきっかけ](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#mizukagami)と、検証中のチャートに先の値動きを表示しない工夫を追記しました。
 
 **2026年12月11日更新。** [学び場の現行画面](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#chat)を架空の会話で撮影し、引用返信と端末に保存した履歴の説明を更新しました。すみかマップ、買い物スコープ、世界時計も追加しました。 台本から映像を作る自動化と、本人が採用した動画をYouTube Studioで投稿・予約して反映を確かめる工程を追加しました。トップページで字幕と図解の無音サンプルを再生できます。
@@ -46,6 +48,7 @@ node --test projects/fx-trade-analytics/tests/analytics-core.test.js projects/re
 | すみかマップ | 個人用Webアプリ | 登録した土地や家の地図表示と3件比較、メモを保ったCSV更新 |
 | 買い物スコープ | 個人用Webアプリ | 商品の容量・送料を照合し、確認できた条件で総額を比較 |
 | 世界時計ミニウィジェット | Windowsアプリ | 日本・ロンドン・ニューヨークの日付と時刻、夏時間切り替え |
+| 天音帖（あまねちょう） | Windows実機で確認 | C#・WPF・Python・faster-whisper・ローカルLLMを使用。日本語の録音、文字起こし、要約、Markdown保存、履歴検索 |
 
 私的なブランド名、サービスURL、実際の会話、利用者データ、業務画面、原本コードは追加しません。実際のアプリを架空データで撮影した画面、描画プレビュー、構成図には、それぞれ作り方を添えています。利用状況と検証範囲は各制作物の詳細ページに記載しています。
 
@@ -57,6 +60,8 @@ node --test projects/fx-trade-analytics/tests/analytics-core.test.js projects/re
 - `assets/capture-sample.png`: 現行のWindowsアプリの描画処理で、合成画像に連続矢印と編集ハンドルを表示したプレビュー。背景と注釈は公開用サンプルです。
 
 - `assets/mizukagami-sample.jpg`: 水鏡相場録の独立した合成デモをChromeで確認した画面。2026年12月11日に現行の4画面を撮影しました。1分足・5分足には移動平均線、30分足にはRSI、4時間足にはボリンジャーバンドを表示しています。画面の資産や価格は実際の取引・運用成績ではありません。
+
+- `assets/amanecho-live.webp` と `assets/amanecho-history.webp` は、天音帖の合成音声を使った公開用サンプルです。録音中の文字起こしと、保存した架空の会議メモの検索・要約・全文表示を撮影しました。
 
 実際の会話・利用者情報・私的ブランド名・私的サービスURLを含まないことを目視確認して掲載します。画像は元の画面を基にしたサンプルであり、利用実績や認証・安全性の証明とは区別します。応募書類はこのリポジトリに保存しません。
 

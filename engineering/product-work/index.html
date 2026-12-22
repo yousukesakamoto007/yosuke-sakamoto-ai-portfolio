@@ -1,7 +1,7 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="仲間とのやり取りに使っているチャット「学び場」、YouTube動画の制作・公開予約、記事公開、Job Radar、水鏡相場録ほかの実装・検証記録。坂本陽介のポートフォリオ。"><title>実装と検証の記録 | 坂本陽介</title><link rel="stylesheet" href="../../assets/portfolio.css"></head><body>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="仲間とのやり取りに使っているチャット「学び場」、YouTube動画の制作・公開予約、記事公開、Job Radar、水鏡相場録、天音帖ほかの実装・検証記録。坂本陽介のポートフォリオ。"><title>実装と検証の記録 | 坂本陽介</title><link rel="stylesheet" href="../../assets/portfolio.css?v=20261222"></head><body>
 <a class="skip" href="#main">本文へ移動</a><header class="wrap header"><a class="brand" href="../../">YOSUKE SAKAMOTO</a><nav class="nav" aria-label="メインナビゲーション"><a href="../../#works">制作実績</a><a href="../../#demos">動くデモ</a><a href="../../#career">経歴</a></nav></header>
-<main id="main" class="wrap"><a class="back" href="../../">← ポートフォリオへ</a><section class="case-hero"><p class="eyebrow">制作記録 ／ 2026.12.15</p><h1>何を作り、<br>どこまで確かめたか。</h1><p class="lead">自社での制作記録、実装、検証記録から、公開できる内容をまとめました。必要な機能や制約は自分の業務から決め、設計・実装・テストにはAIエージェントの支援を受けています。それぞれの制作物について、確認できた範囲と現在の段階を記載しています。</p></section><nav class="jump" aria-label="制作物の詳細へ">
-  <a href="#youtube-production">YouTube制作・公開予約</a><a href="#chat">学び場</a><a href="#automation">記事公開</a><a href="#radar">Job Radar</a><a href="#trading">MT5・EA</a><a href="#mizukagami">水鏡相場録</a><a href="#analytics">YouTube分析</a><a href="#capture">写楽</a><a href="#kizashi">兆し</a><a href="#sumika">すみかマップ</a><a href="#shopping">買い物スコープ</a><a href="#world-clock">世界時計</a>
+<main id="main" class="wrap"><a class="back" href="../../">← ポートフォリオへ</a><section class="case-hero"><p class="eyebrow">制作記録 ／ 2026.12.22</p><h1>何を作り、<br>どこまで確かめたか。</h1><p class="lead">自社での制作記録、実装、検証記録から、公開できる内容をまとめました。必要な機能や制約は自分の業務から決め、設計・実装・テストにはAIエージェントの支援を受けています。それぞれの制作物について、確認できた範囲と現在の段階を記載しています。</p></section><nav class="jump" aria-label="制作物の詳細へ">
+  <a href="#youtube-production">YouTube制作・公開予約</a><a href="#chat">学び場</a><a href="#automation">記事公開</a><a href="#radar">Job Radar</a><a href="#trading">MT5・EA</a><a href="#mizukagami">水鏡相場録</a><a href="#analytics">YouTube分析</a><a href="#capture">写楽</a><a href="#kizashi">兆し</a><a href="#sumika">すみかマップ</a><a href="#shopping">買い物スコープ</a><a href="#world-clock">世界時計</a><a href="#amanecho">天音帖</a>
 </nav>
 <article id="youtube-production" class="case">
   <div class="case-head"><h2>YouTube動画の制作と公開予約</h2><span class="status">制作・予約に使用中</span></div>
@@ -71,5 +71,29 @@
   <div class="case-grid"><div><h3>3都市の時刻をひと目で見る</h3><p>日本・ロンドン・ニューヨークの日付と時刻をデスクトップに小さく並べます。Windowsのタイムゾーン情報を使い、ネットに接続していないときも動きます。</p><p class="tech">Python / tkinter / Windows</p></div>
   <div><h3>夏時間のずれを確かめる</h3><p>英国と米国では夏時間の切り替え日が違います。その間の時差、日付をまたいだ表示、ウィンドウの位置をテストで確認しました。</p></div></div>
 </article>
-<p class="subtle">掲載内容の更新日　<time datetime="2026-12-15">2026年12月15日</time></p><p><a class="button" href="../../#demos">公開デモを見る →</a></p>
+<article id="amanecho" class="case">
+  <div class="case-head"><h2>天音帖（あまねちょう） / 文字起こし・要約</h2><span class="status">Windows実機で確認</span></div>
+  <div class="screen-pair case-pair">
+    <figure class="screen-sample">
+      <a href="../../assets/amanecho-live.webp?v=b7587adb392a" target="_blank" rel="noreferrer" aria-label="天音帖の録音画面を拡大"><img src="../../assets/amanecho-live.webp?v=b7587adb392a" width="564" height="796" loading="lazy" decoding="async" alt="天音帖の録音画面。天照大神と日輪の絵の下に、会議の開始時刻が文字になって表示されている"></a>
+      <figcaption><strong>録音中のライブ表示</strong><span>合成音声で「今日はいい天気です。明日の会議は午後3時から始まります。」と話した例です。</span><a href="../../assets/amanecho-live.webp?v=b7587adb392a" target="_blank" rel="noreferrer">画像を大きく見る ↗</a></figcaption>
+    </figure>
+    <figure class="screen-sample">
+      <a href="../../assets/amanecho-history.webp?v=d9873ff602e4" target="_blank" rel="noreferrer" aria-label="天音帖の履歴画面を拡大"><img src="../../assets/amanecho-history.webp?v=d9873ff602e4" width="940" height="660" loading="lazy" decoding="async" alt="天音帖の履歴画面。保存したメモを検索し、選択したメモの要約と全文を並べて表示している"></a>
+      <figcaption><strong>保存したメモを読み返す</strong><span>「会議」で検索すると、要約には「明日の会議は午後３時から開始されます。」と表示されます。天気の話も含めて読み返したいときは、その下の全文を確認できます。</span><a href="../../assets/amanecho-history.webp?v=d9873ff602e4" target="_blank" rel="noreferrer">画像を大きく見る ↗</a></figcaption>
+    </figure>
+  </div>
+  <div class="case-grid">
+    <div><h3>話しながら文字を確認したい</h3>
+      <p>話した内容がきちんと拾えているか、録音を止める前に確かめたい。後で読み返すときには、要点と一緒に元の言葉も残しておきたい。そう考えて、日本語の音声を文字にするWindowsアプリを作りました。</p>
+      <ul><li>GPUを使うと録音中に文字起こしの下書きを表示。CPUを使う場合は停止後に文字起こしします。</li><li>録音を停止すると音声全体を再認識し、ローカルLLMで要約を生成します。</li><li>録音ごとに日付・時刻・題名の付いたMarkdownファイルへ、文字起こし全文と要約を自動保存します。</li><li>日付・題名・本文・要約から保存したメモを検索できます。</li></ul>
+      <p class="tech">C# / WPF / Python / faster-whisper / ローカルLLM</p>
+    </div>
+    <div><h3>録音から検索まで、手元のPCで</h3>
+      <p>初回のセットアップ後は、音声と文章を外部サービスに送らずに使えます。音声ファイルは残りません。全文を先に保存しておくので、要約の処理中でも次の録音を始められます。</p>
+      <h3>確認したこと</h3><p>Windowsで合成音声を2回流し、話している途中で表示が更新されること、停止後にメモが1件ずつ保存されることを確かめました。検索結果から要約と全文も開けました。</p>
+    </div>
+  </div>
+</article>
+<p class="subtle">掲載内容の更新日　<time datetime="2026-12-22">2026年12月22日</time></p><p><a class="button" href="../../#demos">公開デモを見る →</a></p>
 </main><footer class="wrap footer"><p>坂本 陽介 ／ 制作・開発の記録</p><a href="../../">ポートフォリオに戻る ↑</a></footer></body></html>

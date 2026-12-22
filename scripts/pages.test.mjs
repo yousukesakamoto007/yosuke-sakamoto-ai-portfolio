@@ -8,11 +8,18 @@ import { build, listFiles, output, publicFiles } from './build-pages.mjs';
 build();
 const base = new URL('https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/');
 const content = file => readFileSync(join(output, file), 'utf8');
+const amanecho = new Map([
+  ['amanecho-live.webp', [564, 796]],
+  ['amanecho-history.webp', [940, 660]],
+]);
 
 test('deployment contains only reviewed static runtime files', () => {
   assert.deepEqual(listFiles(output), [...publicFiles, '.nojekyll'].sort());
   for (const file of publicFiles) assert.ok(statSync(join(output, file)).size > 0);
-  assert.ok(publicFiles.reduce((bytes, file) => bytes + statSync(join(output, file)).size, 0) < 1_230_000);
+  const size = files => files.reduce((bytes, file) => bytes + statSync(join(output, file)).size, 0);
+  const samples = [...amanecho.keys()].map(name => 'assets/' + name);
+  assert.ok(size(publicFiles.filter(file => !samples.includes(file))) < 1_230_000);
+  assert.ok(size(samples) < 210_000);
   const video = 'assets/video-documents-sample.mp4';
   assert.ok(statSync(join(output, video)).size < 110_000);
 });
@@ -100,8 +107,36 @@ test('sample image formats and HTML dimensions match reviewed assets', () => {
   }
 });
 
+test('the voice memo samples are standalone WebP images with no attached metadata', () => {
+  for (const [name, dimensions] of amanecho) {
+    const bytes = readFileSync(join(output, 'assets', name));
+    assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+    const codec = bytes.toString('ascii', 12, 16);
+    assert.ok(['VP8 ', 'VP8L'].includes(codec));
+    const length = bytes.readUInt32LE(16);
+    assert.equal(bytes.length, 20 + length + (length % 2));
+    const bits = bytes.readUInt32LE(21);
+    const actual = codec === 'VP8L'
+      ? [1 + (bits & 0x3fff), 1 + ((bits >>> 14) & 0x3fff)]
+      : [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
+    assert.deepEqual(actual, dimensions);
+  }
+  for (const page of ['index.html', 'engineering/product-work/index.html']) {
+    const article = content(page).match(/<article id="amanecho"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    assert.match(article, /天音帖（あまねちょう）/);
+    assert.match(article, /合成音声/);
+    assert.match(article, /要約/);
+    assert.match(article, /全文/);
+    for (const [name, [width, height]] of amanecho) {
+      const tag = [...article.matchAll(/<img\b[^>]*>/g)].find(([tag]) => tag.includes(name))?.[0];
+      assert.ok(tag?.includes(`width="${width}"`) && tag.includes(`height="${height}"`));
+    }
+  }
+});
+
 test('each portfolio screenshot has the same current image in both pages and enlargement links', () => {
-  for (const name of ['chat-sample.jpg', 'capture-sample.png', 'mizukagami-sample.jpg']) {
+  for (const name of ['chat-sample.jpg', 'capture-sample.png', 'mizukagami-sample.jpg', ...amanecho.keys()]) {
     const bytes = readFileSync(join(output, 'assets', name));
     const revision = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
     for (const page of ['index.html', 'engineering/product-work/index.html']) {

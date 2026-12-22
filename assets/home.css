@@ -67,7 +67,6 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
   object-fit: contain;
 }
 .gallery-item > div { padding: 20px 24px; }
@@ -79,7 +78,7 @@
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   align-items: center;
 }
-.gallery-lead img { aspect-ratio: auto; }
+.gallery-item:not(.gallery-lead):not(.gallery-pair) > a img { aspect-ratio: 16 / 10; }
 .work-index { margin: 0; }
 .work-index > div {
   display: grid;
@@ -102,4 +101,11 @@
 }
 @media print {
   .video-feature, .gallery-item, .work-index > div { break-inside: avoid; }
+}
+
+.gallery-pair {
+  grid-column: 1 / -1;
+}
+.gallery-pair > .screen-pair {
+  padding-top: 0;
 }

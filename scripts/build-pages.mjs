@@ -14,6 +14,8 @@ export const publicFiles = Object.freeze([
   'assets/youtube-workflow-poster.webp',
   'assets/chat-sample.jpg',
   'assets/capture-sample.png',
+  'assets/amanecho-live.webp',
+  'assets/amanecho-history.webp',
   'assets/mizukagami-sample.jpg',
   'assets/video-documents-sample.mp4',
   'assets/video-documents-poster.webp',
