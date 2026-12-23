@@ -75,18 +75,18 @@
   <div class="case-head"><h2>天音帖（あまねちょう） / 文字起こし・要約</h2><span class="status">Windows実機で確認</span></div>
   <div class="screen-pair case-pair">
     <figure class="screen-sample">
-      <a href="../../assets/amanecho-live.webp?v=b44eef1a4752" target="_blank" rel="noreferrer" aria-label="天音帖の録音画面を拡大"><img src="../../assets/amanecho-live.webp?v=b44eef1a4752" width="564" height="796" loading="lazy" decoding="async" alt="天音帖の会議モードの録音画面。自分のマイクとPCの再生音声を取り込む"></a>
-      <figcaption><strong>会議モードで録音</strong><span>合成音声を使い、会議の参加者の発言を再現した例です。</span><a href="../../assets/amanecho-live.webp?v=b44eef1a4752" target="_blank" rel="noreferrer">画像を大きく見る ↗</a></figcaption>
+      <a href="../../assets/amanecho-live.webp?v=09f5fdd2e0af" target="_blank" rel="noreferrer" aria-label="天音帖の録音画面を拡大"><img src="../../assets/amanecho-live.webp?v=09f5fdd2e0af" width="564" height="796" loading="lazy" decoding="async" alt="天音帖の会議モードの録音画面。自分のマイクとPCの再生音声を取り込む"></a>
+      <figcaption><strong>会議モードで録音</strong><span>合成音声を使い、会議の参加者の発言を再現した例です。</span><a href="../../assets/amanecho-live.webp?v=09f5fdd2e0af" target="_blank" rel="noreferrer">画像を大きく見る ↗</a></figcaption>
     </figure>
     <figure class="screen-sample">
-      <a href="../../assets/amanecho-history.webp?v=3da4c0cff883" target="_blank" rel="noreferrer" aria-label="天音帖の履歴画面を拡大"><img src="../../assets/amanecho-history.webp?v=3da4c0cff883" width="940" height="660" loading="lazy" decoding="async" alt="天音帖の履歴画面。架空の会議メモの話者名付き文字起こしと要約を表示"></a>
-      <figcaption><strong>保存した会議メモを読み返す</strong><span>「佐藤」で検索して、資料を3部印刷する担当者と、会議室を予約する担当者を確認した例です。</span><a href="../../assets/amanecho-history.webp?v=3da4c0cff883" target="_blank" rel="noreferrer">画像を大きく見る ↗</a></figcaption>
+      <a href="../../assets/amanecho-history.webp?v=b84c87053a09" target="_blank" rel="noreferrer" aria-label="天音帖の履歴画面を拡大"><img src="../../assets/amanecho-history.webp?v=b84c87053a09" width="940" height="780" loading="lazy" decoding="async" alt="天音帖の履歴画面。架空の会議の決定事項、質問、担当、保留事項と、時刻・話者名付きの全文"></a>
+      <figcaption><strong>保存した会議メモを読み返す</strong><span>「佐藤」で検索した会議メモです。開始時刻は午後3時に決まり、会場は保留になったことが分かります。下の全文で発言の順序も追えます。</span><a href="../../assets/amanecho-history.webp?v=b84c87053a09" target="_blank" rel="noreferrer">画像を大きく見る ↗</a></figcaption>
     </figure>
   </div>
   <div class="case-grid">
     <div><h3>一人の音声メモからオンライン会議まで</h3>
       <p>話した内容がきちんと拾えているか確かめ、後で要点と一緒に元の言葉も読み返したい。そんな思いから、日本語の音声を文字にするWindowsアプリを作りました。会議でも使えるよう、話者を分けて記録する機能を加えました。</p>
-      <ul><li>会議モードではマイクと相手の音声を別々に録音します。相手の声は、選んだスピーカーやヘッドホンに流れる音からWASAPIで取り込みます。</li><li>二者間の会議に加え、相手側に複数人いる場合は音声から話者を推定し、発言を時刻順に整理します。</li><li>録音後に話者名を修正でき、修正内容を使って要約を作り直せます。</li><li>GPUを使うと録音中に文字起こしの下書きを表示。CPUを使う場合は停止後に文字起こしします。</li></ul>
+      <ul><li>会議モードではマイクと相手の音声を別々に録音します。相手の声は、選んだスピーカーやヘッドホンに流れる音からWASAPIで取り込みます。</li><li>二者間の会議に加え、相手側に複数人いる場合は音声から話者を推定し、発言を時刻順に整理します。</li><li>要約では決定事項、質問・確認、担当と次の行動、提案・保留を分けて表示します。誰が何を尋ねたか、発言の言葉で確認できます。</li><li>録音後に話者名を修正でき、修正内容を使って要約を作り直せます。</li><li>GPUを使うと録音中に文字起こしの下書きを表示。CPUを使う場合は停止後に文字起こしします。</li></ul>
       <p class="tech">C# / WPF / Python / faster-whisper / WASAPI / ローカルLLM</p>
     </div>
     <div><h3>録音から検索まで、手元のPCで</h3>

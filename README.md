@@ -4,7 +4,7 @@
 
 [ポートフォリオを見る](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/) · [YouTube制作・公開予約の実装記録](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#youtube-production)
 
-**2026年12月23日更新。** [天音帖（あまねちょう）](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#amanecho)にオンライン会議向けの録音モードを追加しました。自分と相手側の音声を分けて録音し、日本語の文字起こし、話者名の修正、要約と履歴の保存までをPC内で行えます。
+**2026年12月23日更新。** [天音帖（あまねちょう）](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#amanecho)の会議メモで、質問と決定事項を分けて読めるようにしました。誰が何を担当し、何が保留になったかも、時刻と話者名の付いた全文と一緒にPC内に残せます。
 
 **2026年12月15日更新。** [水鏡相場録を作ったきっかけ](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#mizukagami)と、検証中のチャートに先の値動きを表示しない工夫を追記しました。
 
@@ -48,7 +48,7 @@ node --test projects/fx-trade-analytics/tests/analytics-core.test.js projects/re
 | すみかマップ | 個人用Webアプリ | 登録した土地や家の地図表示と3件比較、メモを保ったCSV更新 |
 | 買い物スコープ | 個人用Webアプリ | 商品の容量・送料を照合し、確認できた条件で総額を比較 |
 | 世界時計ミニウィジェット | Windowsアプリ | 日本・ロンドン・ニューヨークの日付と時刻、夏時間切り替え |
-| 天音帖（あまねちょう） | Windows実機で確認 | C#・WPF・Python・faster-whisper・WASAPI・ローカルLLMを使用。日本語の文字起こし、会議の話者分けと名前修正、要約、Markdown保存、履歴検索 |
+| 天音帖（あまねちょう） | Windows実機で確認 | C#・WPF・Python・faster-whisper・WASAPI・ローカルLLMを使用。日本語の文字起こし、会議の話者分けと名前修正、決定事項と質問を分けた要約、Markdown保存、履歴検索 |
 
 私的なブランド名、サービスURL、実際の会話、利用者データ、業務画面、原本コードは追加しません。実際のアプリを架空データで撮影した画面、描画プレビュー、構成図には、それぞれ作り方を添えています。利用状況と検証範囲は各制作物の詳細ページに記載しています。
 
@@ -61,7 +61,7 @@ node --test projects/fx-trade-analytics/tests/analytics-core.test.js projects/re
 
 - `assets/mizukagami-sample.jpg`: 水鏡相場録の独立した合成デモをChromeで確認した画面。2026年12月11日に現行の4画面を撮影しました。1分足・5分足には移動平均線、30分足にはRSI、4時間足にはボリンジャーバンドを表示しています。画面の資産や価格は実際の取引・運用成績ではありません。
 
-- `assets/amanecho-live.webp` と `assets/amanecho-history.webp` は、天音帖の合成音声を使った公開用サンプルです。会議モードの録音画面と、話者名・時刻付きの文字起こしと要約を保存した架空の会議メモを撮影しました。
+- `assets/amanecho-live.webp` と `assets/amanecho-history.webp` は、天音帖の合成音声を使った公開用サンプルです。会議モードの録音画面と、質問と決定事項を分けた要約と話者名・時刻付きの全文を保存した架空の会議メモを撮影しました。
 
 実際の会話・利用者情報・私的ブランド名・私的サービスURLを含まないことを目視確認して掲載します。画像は元の画面を基にしたサンプルであり、利用実績や認証・安全性の証明とは区別します。応募書類はこのリポジトリに保存しません。
 

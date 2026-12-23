@@ -10,7 +10,7 @@ const base = new URL('https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-po
 const content = file => readFileSync(join(output, file), 'utf8');
 const amanecho = new Map([
   ['amanecho-live.webp', [564, 796]],
-  ['amanecho-history.webp', [940, 660]],
+  ['amanecho-history.webp', [940, 780]],
 ]);
 
 test('deployment contains only reviewed static runtime files', () => {
@@ -127,6 +127,8 @@ test('the voice memo samples are standalone WebP images with no attached metadat
     assert.match(article, /天音帖（あまねちょう）/);
     assert.match(article, /合成音声/);
     assert.match(article, /要約/);
+    assert.match(article, /質問/);
+    assert.match(article, /決定事項/);
     assert.match(article, /全文/);
     for (const [name, [width, height]] of amanecho) {
       const tag = [...article.matchAll(/<img\b[^>]*>/g)].find(([tag]) => tag.includes(name))?.[0];
