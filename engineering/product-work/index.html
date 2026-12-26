@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="portfolio-version" content="portfolio-20261226-yatamori-security"><meta name="description" content="仲間とのやり取りに使っているチャット「学び場」、YouTube動画の制作・公開予約、記事公開、Job Radar、水鏡相場録、天音帖、PCのセキュリティ監視「八咫守」ほかの実装・検証記録。坂本陽介のポートフォリオ。"><title>実装と検証の記録 | 坂本陽介</title><link rel="stylesheet" href="../../assets/portfolio.css?v=20261226-security"></head><body>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="portfolio-version" content="portfolio-20261226-yatamori-scenes"><meta name="description" content="仲間とのやり取りに使っているチャット「学び場」、YouTube動画の制作・公開予約、記事公開、Job Radar、水鏡相場録、天音帖、PCのセキュリティ監視「八咫守」ほかの実装・検証記録。坂本陽介のポートフォリオ。"><title>実装と検証の記録 | 坂本陽介</title><link rel="stylesheet" href="../../assets/portfolio.css?v=20261226-scenes"></head><body>
 <a class="skip" href="#main">本文へ移動</a><header class="wrap header"><a class="brand" href="../../">YOSUKE SAKAMOTO</a><nav class="nav" aria-label="メインナビゲーション"><a href="../../#works">制作実績</a><a href="../../#demos">動くデモ</a><a href="../../#career">経歴</a></nav></header>
 <main id="main" class="wrap"><a class="back" href="../../">← ポートフォリオへ</a><section class="case-hero"><p class="eyebrow">制作記録 ／ 2026.12.26</p><h1>何を作り、<br>どこまで確かめたか。</h1><p class="lead">自社での制作記録、実装、検証記録から、公開できる内容をまとめました。必要な機能や制約は自分の業務から決め、設計・実装・テストにはAIエージェントの支援を受けています。それぞれの制作物について、確認できた範囲と現在の段階を記載しています。</p></section><nav class="jump" aria-label="制作物の詳細へ">
   <a href="#youtube-production">YouTube制作・公開予約</a><a href="#chat">学び場</a><a href="#automation">記事公開</a><a href="#radar">Job Radar</a><a href="#trading">MT5・EA</a><a href="#mizukagami">水鏡相場録</a><a href="#analytics">YouTube分析</a><a href="#capture">写楽</a><a href="#kizashi">兆し</a><a href="#sumika">すみかマップ</a><a href="#shopping">買い物スコープ</a><a href="#world-clock">世界時計</a><a href="#amanecho">天音帖</a><a href="#yatamori">八咫守</a>
@@ -100,8 +100,8 @@
 <p>開発用のWindows PCを不正アクセスやマルウェアから守るため、通信の変化と対処の結果を追えるアプリを作りました。</p>
 <div class="guard-overview">
 <figure class="screen-sample">
-<a href="../../assets/yatamori-sample.webp?v=69bbfad49b61" target="_blank" rel="noreferrer" aria-label="八咫守の架空サンプル画面を拡大"><img src="../../assets/yatamori-sample.webp?v=69bbfad49b61" width="1480" height="960" loading="lazy" decoding="async" alt="八咫守の架空例。2行目のMori SyncにTCP接続26本、接続先18件を表示"></a>
-<figcaption><strong>初期版の通信監視画面（架空データ）</strong><a href="../../assets/yatamori-sample.webp?v=69bbfad49b61" target="_blank" rel="noreferrer">画像を大きく見る ↗</a></figcaption>
+<a href="../../assets/yatamori-sample.webp?v=6151f048634f" target="_blank" rel="noreferrer" aria-label="通信監視画面を拡大"><img src="../../assets/yatamori-sample.webp?v=6151f048634f" width="1480" height="960" loading="lazy" decoding="async" alt="八咫守の架空例。検知履歴1件、脅威・対処0件。Mori Syncの接続先は18件"></a>
+<figcaption><strong>通信監視（架空データ）</strong>「検知履歴」は1件、「脅威・対処」は0件。画像を選ぶと拡大できます。</figcaption>
 </figure>
 <div><h3>通信先が3件から18件に増えたら</h3>
 <p>架空のアプリ「Mori Sync」の例です。ファイルの同期でも通信先は増えるため、件数だけで回線を切ると作業が止まります。</p>
@@ -117,11 +117,14 @@
 </div>
 <div><h3>検出後、実際に隔離できたかを追う</h3>
 <p>重大な通信異常は通常の「検知履歴」と分けて赤く表示。Microsoft Defenderの検出と処理結果は同じ検出IDで照合し、対処履歴はWindowsユーザーごとに暗号化します。</p>
-<div class="guard-event"><strong>脅威・対処（架空の表示例）</strong>
-<ol><li><time>10:14:00</time><b>脅威を検出</b>　結果待ち</li><li><time>10:14:08</time><b>隔離を確認</b>　処理記録と照合</li></ol>
 <details><summary>対処に失敗した場合は？</summary><p>「要確認」として残し、保護履歴や通信の隔離手順を案内します。処理結果を取得できない場合も、成功とは表示しません。</p></details>
 </div>
 </div>
+<h3>赤い警告から隔離の確認まで</h3>
+<p>通信先の増加とは別に、Defenderが脅威を検出した架空の例です。時刻は説明用です。各画像を選ぶと拡大できます。</p>
+<div class="guard-shots">
+<a href="../../assets/yatamori-warning.webp?v=25dd34b2f6d0" target="_blank" rel="noreferrer"><img src="../../assets/yatamori-warning.webp?v=25dd34b2f6d0" width="1480" height="1280" alt="八咫守が画面を赤く縁取り、Defenderの検出を通知" loading="lazy"><b>10:14:00　脅威を検出 ↗</b><br>Defenderの処理結果待ちです。「対処を確認」から履歴を開きます。</a>
+<a href="../../assets/yatamori-action.webp?v=bc669ac441a4" target="_blank" rel="noreferrer"><img src="../../assets/yatamori-action.webp?v=bc669ac441a4" width="960" height="1020" alt="検出と隔離の時刻が並ぶ「脅威・対処の履歴」" loading="lazy"><b>10:14:08　隔離を確認 ↗</b><br>同じ履歴に隔離の記録が加わります。次にWindowsの「保護の履歴」で再起動の要否を確認します。</a>
 </div>
 <section class="guard-cloud"><h3>AWS・Azureへの応用案</h3>
 <p>クラウドでも、通知と承認が必要な操作を分け、対応結果を追跡する設計を検証したいと考えています。</p>

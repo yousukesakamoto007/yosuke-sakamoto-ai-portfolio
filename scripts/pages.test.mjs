@@ -12,18 +12,25 @@ const amanecho = new Map([
   ['amanecho-live.webp', [564, 796]],
   ['amanecho-history.webp', [940, 780]],
 ]);
-const yatamori = 'yatamori-sample.webp';
-const reviewedWebp = new Map([...amanecho, [yatamori, [1480, 960]]]);
+const yatamori = new Map([
+  ['yatamori-sample.webp', [1480, 960]],
+  ['yatamori-warning.webp', [1480, 1280]],
+  ['yatamori-action.webp', [960, 1020]],
+]);
+const reviewedWebp = new Map([...amanecho, ...yatamori]);
 
 test('deployment contains only reviewed static runtime files', () => {
   assert.deepEqual(listFiles(output), [...publicFiles, '.nojekyll'].sort());
   for (const file of publicFiles) assert.ok(statSync(join(output, file)).size > 0);
   const size = files => files.reduce((bytes, file) => bytes + statSync(join(output, file)).size, 0);
   const samples = [...amanecho.keys()].map(name => 'assets/' + name);
-  const dashboard = 'assets/' + yatamori;
-  assert.ok(size(publicFiles.filter(file => !samples.includes(file) && file !== dashboard)) < 1_230_000);
+  const screens = [...yatamori.keys()].map(name => 'assets/' + name);
+  // Reserve 2 KB of the dashboard budget for the new gallery links and captions.
+  assert.ok(size(publicFiles.filter(file => !samples.includes(file) && !screens.includes(file))) < 1_232_000);
   assert.ok(size(samples) < 210_000);
-  assert.ok(size([dashboard]) < 220_000);
+  assert.ok(size(['assets/yatamori-sample.webp']) < 218_000);
+  assert.ok(size(['assets/yatamori-warning.webp', 'assets/yatamori-action.webp']) < 260_000);
+  assert.ok(size(screens) < 460_000);
   const video = 'assets/video-documents-sample.mp4';
   assert.ok(statSync(join(output, video)).size < 110_000);
 });
@@ -151,7 +158,14 @@ test('Yatamori shows a fictional example only, with no live monitor or controls'
     const text = article(page);
     assert.match(text, /八咫守（やたもり）/);
     assert.match(text, /架空/);
-    assert.match(text, /<img [^>]*yatamori-sample\.webp[^>]*width="1480" height="960"/);
+    assert.doesNotMatch(text, /初期版|69bbfad49b61/);
+    const tags = [...text.matchAll(/<img\b[^>]*>/g)].map(m => m[0]);
+    assert.equal(tags.length, yatamori.size);
+    for (const [name, [width, height]] of yatamori) {
+      const tag = tags.find(tag => tag.includes(name));
+      assert.ok(tag?.includes(`width="${width}" height="${height}"`), name);
+      assert.match(tag, /loading="lazy"/);
+    }
     assert.doesNotMatch(text, /<(script|form|iframe|object|embed|button)\b|\/api\/|https?:\/\//i);
   }
   assert.match(article('index.html'), /href="\.\/engineering\/product-work\/#yatamori"/);
@@ -165,6 +179,7 @@ test('Yatamori shows a fictional example only, with no live monitor or controls'
   }
   assert.match(security, /24時間ごとの再開操作は不要/);
   assert.match(security, /脅威を検出[\s\S]*結果待ち[\s\S]*隔離を確認/);
+  assert.match(security, /赤い警告[\s\S]*時刻は説明用[\s\S]*10:14:00[\s\S]*10:14:08/);
   assert.match(security, /同じ検出ID/);
   assert.match(security, /処理結果を取得できない場合も、成功とは表示しません/);
   assert.match(security, /Amazon GuardDuty[\s\S]*Amazon EventBridge/);
@@ -172,7 +187,8 @@ test('Yatamori shows a fictional example only, with no live monitor or controls'
   assert.match(security, /クラウド環境での動作は未検証/);
   assert.doesNotMatch(security, /\bon(?:click|load|error)\s*=|javascript:|<input\b/i);
   assert.match(content('index.html'), /<dt><a href="\.\/engineering\/product-work\/#yatamori">PCのセキュリティ監視/);
-  assert.deepEqual(publicFiles.filter(f => /yatamori|sentry|izanami/i.test(f)), ['assets/' + yatamori]);
+  assert.deepEqual(publicFiles.filter(f => /yatamori|sentry|izanami/i.test(f)).sort(),
+    [...yatamori.keys()].map(name => 'assets/' + name).sort());
 });
 
 test('each portfolio screenshot has the same current image in both pages and enlargement links', () => {

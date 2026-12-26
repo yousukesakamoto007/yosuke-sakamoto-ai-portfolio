@@ -59,7 +59,7 @@ node --test projects/fx-trade-analytics/tests/analytics-core.test.js projects/re
 
 ## 公開用のサンプル素材
 
-- `assets/yatamori-sample.webp` は八咫守の初期版をオフラインで撮影した通信監視画面です。アプリ名・通信先・数値と、ページ内の「脅威・対処」の事例はすべて架空です。本人が課題と確認方針を決め、AIエージェントが実装を支援しました。実機のログや監視機能は公開ページに含みません。
+- 八咫守の3枚（`assets/yatamori-{sample,warning,action}.webp`）は、オフラインのデモで撮影した通信監視、赤い警告、対処履歴の画面です。アプリ名・通信先・数値と検出・隔離の記録は架空です。時刻は説明用に設定しました。本人が課題と確認方針を決め、AIエージェントが実装を支援しました。実機のログや監視機能は公開ページに含みません。
 
 - `assets/youtube-workflow-demo.mp4` と `assets/youtube-workflow-poster.webp` は、公開用にPython・Pillow・FFmpegで作成した約7秒の無音動画と先頭画像です。架空の受付フローを使い、字幕と図の切り替わりを示します。
 
