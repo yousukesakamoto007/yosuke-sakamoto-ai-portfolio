@@ -4,6 +4,8 @@
 
 [ポートフォリオを見る](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/) · [YouTube制作・公開予約の実装記録](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#youtube-production)
 
+**2026年12月26日更新。** [八咫守（やたもり）](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#yatamori)を追加しました。個人で試作したWindows向けの通信監視アプリです。実機で監視を確認し、遮断・復帰は模擬テストの段階です。
+
 **2026年12月23日更新。** [天音帖（あまねちょう）](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#amanecho)の会議メモで、質問と決定事項を分けて読めるようにしました。誰が何を担当し、何が保留になったかも、時刻と話者名の付いた全文と一緒にPC内に残せます。
 
 **2026年12月15日更新。** [水鏡相場録を作ったきっかけ](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#mizukagami)と、検証中のチャートに先の値動きを表示しない工夫を追記しました。
@@ -35,6 +37,7 @@ node --test projects/fx-trade-analytics/tests/analytics-core.test.js projects/re
 
 | 制作物 | 整理時点の状態 | 主な内容 |
 | --- | --- | --- |
+| 八咫守（やたもり） | 個人開発・試作 | TCP接続・通信先・24時間の通信量、発行元確認、自分の履歴との比較、端末内AIによる確認方法の案内 |
 | YouTube動画の制作・公開予約 | 制作・投稿に使用中 | Python・Pillow・FFmpegで音声、字幕、図解を映像化。本人の確認後、AIエージェントがStudioで投稿・予約し、予約状態と日時を再確認 |
 | 学び場 | 利用・改善中 | 仲間との会話に使うチャット。引用返信、ピン留め、検索、ZIP添付、端末への履歴保存、PC復帰後の投稿取り込み |
 | [動画書類デスク](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/video-document-desk/) | 架空書類で検証 | 撮影した領収書の確認、取引先別の集計、送付用下書きの作成 |
@@ -53,6 +56,8 @@ node --test projects/fx-trade-analytics/tests/analytics-core.test.js projects/re
 私的なブランド名、サービスURL、実際の会話、利用者データ、業務画面、原本コードは追加しません。実際のアプリを架空データで撮影した画面、描画プレビュー、構成図には、それぞれ作り方を添えています。利用状況と検証範囲は各制作物の詳細ページに記載しています。
 
 ## 公開用のサンプル素材
+
+- `assets/yatamori-sample.webp` は、八咫守のオフライン公開用デモを撮影した画像です。アプリ名・通信先・数値は架空です。本人が課題と確認方針を決め、AIエージェントが実装を支援しました。
 
 - `assets/youtube-workflow-demo.mp4` と `assets/youtube-workflow-poster.webp` は、公開用にPython・Pillow・FFmpegで作成した約7秒の無音動画と先頭画像です。架空の受付フローを使い、字幕と図の切り替わりを示します。
 

@@ -12,14 +12,18 @@ const amanecho = new Map([
   ['amanecho-live.webp', [564, 796]],
   ['amanecho-history.webp', [940, 780]],
 ]);
+const yatamori = 'yatamori-sample.webp';
+const reviewedWebp = new Map([...amanecho, [yatamori, [1480, 960]]]);
 
 test('deployment contains only reviewed static runtime files', () => {
   assert.deepEqual(listFiles(output), [...publicFiles, '.nojekyll'].sort());
   for (const file of publicFiles) assert.ok(statSync(join(output, file)).size > 0);
   const size = files => files.reduce((bytes, file) => bytes + statSync(join(output, file)).size, 0);
   const samples = [...amanecho.keys()].map(name => 'assets/' + name);
-  assert.ok(size(publicFiles.filter(file => !samples.includes(file))) < 1_230_000);
+  const dashboard = 'assets/' + yatamori;
+  assert.ok(size(publicFiles.filter(file => !samples.includes(file) && file !== dashboard)) < 1_230_000);
   assert.ok(size(samples) < 210_000);
+  assert.ok(size([dashboard]) < 220_000);
   const video = 'assets/video-documents-sample.mp4';
   assert.ok(statSync(join(output, video)).size < 110_000);
 });
@@ -107,8 +111,8 @@ test('sample image formats and HTML dimensions match reviewed assets', () => {
   }
 });
 
-test('the voice memo samples are standalone WebP images with no attached metadata', () => {
-  for (const [name, dimensions] of amanecho) {
+test('the reviewed WebP images are standalone images with no attached metadata', () => {
+  for (const [name, dimensions] of reviewedWebp) {
     const bytes = readFileSync(join(output, 'assets', name));
     assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');
     assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
@@ -122,6 +126,9 @@ test('the voice memo samples are standalone WebP images with no attached metadat
       : [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
     assert.deepEqual(actual, dimensions);
   }
+});
+
+test('the voice memo samples show the reviewed examples', () => {
   for (const page of ['index.html', 'engineering/product-work/index.html']) {
     const article = content(page).match(/<article id="amanecho"[^>]*>([\s\S]*?)<\/article>/)?.[1];
     assert.match(article, /天音帖（あまねちょう）/);
@@ -137,8 +144,24 @@ test('the voice memo samples are standalone WebP images with no attached metadat
   }
 });
 
+test('Yatamori shows a fictional example only, with no live monitor or controls', () => {
+  const detail = 'engineering/product-work/index.html';
+  const article = page => content(page).match(/<article id="yatamori"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+  for (const page of ['index.html', detail]) {
+    const text = article(page);
+    assert.match(text, /八咫守（やたもり）/);
+    assert.match(text, /架空/);
+    assert.match(text, /<img [^>]*yatamori-sample\.webp[^>]*width="1480" height="960"/);
+    assert.doesNotMatch(text, /<(script|form|iframe|object|embed|button)\b|\/api\/|https?:\/\//i);
+  }
+  assert.match(article('index.html'), /href="\.\/engineering\/product-work\/#yatamori"/);
+  assert.match(article(detail), /Mori Sync/);
+  assert.match(article(detail), /模擬テスト/);
+  assert.deepEqual(publicFiles.filter(f => /yatamori|sentry|izanami/i.test(f)), ['assets/' + yatamori]);
+});
+
 test('each portfolio screenshot has the same current image in both pages and enlargement links', () => {
-  for (const name of ['chat-sample.jpg', 'capture-sample.png', 'mizukagami-sample.jpg', ...amanecho.keys()]) {
+  for (const name of ['chat-sample.jpg', 'capture-sample.png', 'mizukagami-sample.jpg', ...reviewedWebp.keys()]) {
     const bytes = readFileSync(join(output, 'assets', name));
     const revision = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
     for (const page of ['index.html', 'engineering/product-work/index.html']) {

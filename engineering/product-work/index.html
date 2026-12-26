@@ -1,7 +1,7 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="仲間とのやり取りに使っているチャット「学び場」、YouTube動画の制作・公開予約、記事公開、Job Radar、水鏡相場録、天音帖ほかの実装・検証記録。坂本陽介のポートフォリオ。"><title>実装と検証の記録 | 坂本陽介</title><link rel="stylesheet" href="../../assets/portfolio.css?v=20261222"></head><body>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="portfolio-version" content="portfolio-20261226-yatamori"><meta name="description" content="仲間とのやり取りに使っているチャット「学び場」、YouTube動画の制作・公開予約、記事公開、Job Radar、水鏡相場録、天音帖、八咫守ほかの実装・検証記録。坂本陽介のポートフォリオ。"><title>実装と検証の記録 | 坂本陽介</title><link rel="stylesheet" href="../../assets/portfolio.css?v=20261222"></head><body>
 <a class="skip" href="#main">本文へ移動</a><header class="wrap header"><a class="brand" href="../../">YOSUKE SAKAMOTO</a><nav class="nav" aria-label="メインナビゲーション"><a href="../../#works">制作実績</a><a href="../../#demos">動くデモ</a><a href="../../#career">経歴</a></nav></header>
-<main id="main" class="wrap"><a class="back" href="../../">← ポートフォリオへ</a><section class="case-hero"><p class="eyebrow">制作記録 ／ 2026.12.22</p><h1>何を作り、<br>どこまで確かめたか。</h1><p class="lead">自社での制作記録、実装、検証記録から、公開できる内容をまとめました。必要な機能や制約は自分の業務から決め、設計・実装・テストにはAIエージェントの支援を受けています。それぞれの制作物について、確認できた範囲と現在の段階を記載しています。</p></section><nav class="jump" aria-label="制作物の詳細へ">
-  <a href="#youtube-production">YouTube制作・公開予約</a><a href="#chat">学び場</a><a href="#automation">記事公開</a><a href="#radar">Job Radar</a><a href="#trading">MT5・EA</a><a href="#mizukagami">水鏡相場録</a><a href="#analytics">YouTube分析</a><a href="#capture">写楽</a><a href="#kizashi">兆し</a><a href="#sumika">すみかマップ</a><a href="#shopping">買い物スコープ</a><a href="#world-clock">世界時計</a><a href="#amanecho">天音帖</a>
+<main id="main" class="wrap"><a class="back" href="../../">← ポートフォリオへ</a><section class="case-hero"><p class="eyebrow">制作記録 ／ 2026.12.26</p><h1>何を作り、<br>どこまで確かめたか。</h1><p class="lead">自社での制作記録、実装、検証記録から、公開できる内容をまとめました。必要な機能や制約は自分の業務から決め、設計・実装・テストにはAIエージェントの支援を受けています。それぞれの制作物について、確認できた範囲と現在の段階を記載しています。</p></section><nav class="jump" aria-label="制作物の詳細へ">
+  <a href="#youtube-production">YouTube制作・公開予約</a><a href="#chat">学び場</a><a href="#automation">記事公開</a><a href="#radar">Job Radar</a><a href="#trading">MT5・EA</a><a href="#mizukagami">水鏡相場録</a><a href="#analytics">YouTube分析</a><a href="#capture">写楽</a><a href="#kizashi">兆し</a><a href="#sumika">すみかマップ</a><a href="#shopping">買い物スコープ</a><a href="#world-clock">世界時計</a><a href="#amanecho">天音帖</a><a href="#yatamori">八咫守</a>
 </nav>
 <article id="youtube-production" class="case">
   <div class="case-head"><h2>YouTube動画の制作と公開予約</h2><span class="status">制作・予約に使用中</span></div>
@@ -95,5 +95,16 @@
     </div>
   </div>
 </article>
-<p class="subtle">掲載内容の更新日　<time datetime="2026-12-23">2026年12月23日</time></p><p><a class="button" href="../../#demos">公開デモを見る →</a></p>
+<article id="yatamori" class="case">
+  <div class="case-head"><h2>八咫守（やたもり） / PCの通信監視</h2><span class="status">個人開発・試作</span></div>
+  <figure class="screen-sample case-sample">
+    <a href="../../assets/yatamori-sample.webp?v=69bbfad49b61" target="_blank" rel="noreferrer" aria-label="八咫守の架空サンプル画面を拡大"><img src="../../assets/yatamori-sample.webp?v=69bbfad49b61" width="1480" height="960" loading="lazy" decoding="async" alt="八咫守の架空例。2行目のMori SyncにTCP接続26本、接続先18件を表示"></a>
+    <figcaption><strong>普段との違いから、確認する順番を考える</strong><span>オフラインの公開用デモを撮影しました。アプリ名・通信先・数値はすべて架空です。</span><a href="../../assets/yatamori-sample.webp?v=69bbfad49b61" target="_blank" rel="noreferrer">画像を大きく見る ↗</a></figcaption>
+  </figure>
+  <div class="case-grid">
+    <div><h3>アプリごとの変化を見つける</h3><p>PCの通信量が急に増えたとき、どのアプリで何が変わったのかを追えるようにしました。</p><ul><li>10秒ごとにアプリ別のTCP接続数と通信先の数を集計し、このPCの過去の記録と比べます。</li><li>直近24時間の送受信量と、実行ファイルの電子署名や発行元も確認できます。</li><li>端末内のAIには変化の種類と数値だけを渡します。AIは日本語の説明と確認手順を選びます。回線を切る権限は持たせていません。</li></ul><p class="tech">Python / psutil / Windows / ローカルLLM</p></div>
+    <div><h3>通信先が3件から18件に増えたら</h3><p>画面の2行目にある架空の同期アプリ「Mori Sync」の例です。ファイルの同期や更新でも通信先は増えます。まず通知の時刻と同期の履歴を照らし合わせ、心当たりがなければ発行元や署名も調べます。</p><details><summary>通信先が18件なのに、TCP接続が26本あるのはなぜ？</summary><p>一つの宛先に複数の接続を張ることがあるためです。ここでは異なる宛先のIPアドレスを18件、確立済みの接続を26本と数えています。UDPや観測の合間に終わった接続はこの一覧には出ません。</p></details><h3>確認できた範囲</h3><p>Windows実機で通信の観測と表示を確認しました。画面を隠すと描画は止まり、監視は続きます。遮断と復帰は模擬テストまでで、実際の回線を切る試験は行っていません。</p></div>
+  </div>
+</article>
+<p class="subtle">掲載内容の更新日　<time datetime="2026-12-26">2026年12月26日</time></p><p><a class="button" href="../../#demos">公開デモを見る →</a></p>
 </main><footer class="wrap footer"><p>坂本 陽介 ／ 制作・開発の記録</p><a href="../../">ポートフォリオに戻る ↑</a></footer></body></html>

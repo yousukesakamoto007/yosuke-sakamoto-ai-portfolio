@@ -16,6 +16,7 @@ export const publicFiles = Object.freeze([
   'assets/capture-sample.png',
   'assets/amanecho-live.webp',
   'assets/amanecho-history.webp',
+  'assets/yatamori-sample.webp',
   'assets/mizukagami-sample.jpg',
   'assets/video-documents-sample.mp4',
   'assets/video-documents-poster.webp',
