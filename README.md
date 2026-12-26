@@ -4,7 +4,9 @@
 
 [ポートフォリオを見る](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/) · [YouTube制作・公開予約の実装記録](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#youtube-production)
 
-**2026年12月26日更新。** [八咫守（やたもり）](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#yatamori)を追加しました。個人で試作したWindows向けの通信監視アプリです。実機で監視を確認し、遮断・復帰は模擬テストの段階です。
+**2026年12月26日更新。** [八咫守（やたもり）](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#yatamori)は、自分のWindows PCで不正アクセスやマルウェアの兆候に気づくために作った監視アプリです。アプリ別の通信を連続監視し、Microsoft Defenderの検出と対処結果を照合します。実機で監視とログの読み取りを確認し、回線の遮断・復帰は模擬テストで検証しました。
+
+同じ設計をクラウドに応用する場合、AWSでは[Amazon GuardDutyの検出結果をAmazon EventBridgeで振り分ける方法](https://docs.aws.amazon.com/ja_jp/guardduty/latest/ug/guardduty_findings_eventbridge.html)、Azureでは[Microsoft Sentinelの自動化ルールとプレイブック](https://learn.microsoft.com/ja-jp/azure/sentinel/automation/run-playbooks)を想定しています。どちらも今後の検証案で、現時点の実装範囲はWindows PCです。
 
 **2026年12月23日更新。** [天音帖（あまねちょう）](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/product-work/#amanecho)の会議メモで、質問と決定事項を分けて読めるようにしました。誰が何を担当し、何が保留になったかも、時刻と話者名の付いた全文と一緒にPC内に残せます。
 
@@ -37,7 +39,7 @@ node --test projects/fx-trade-analytics/tests/analytics-core.test.js projects/re
 
 | 制作物 | 整理時点の状態 | 主な内容 |
 | --- | --- | --- |
-| 八咫守（やたもり） | 個人開発・試作 | TCP接続・通信先・24時間の通信量、発行元確認、自分の履歴との比較、端末内AIによる確認方法の案内 |
+| 八咫守（やたもり） | 個人開発・試作 | PCのセキュリティ監視、通信の異常検知、端末内AIの解説、Defenderの処理結果の照合、重大時の警告と対処手順 |
 | YouTube動画の制作・公開予約 | 制作・投稿に使用中 | Python・Pillow・FFmpegで音声、字幕、図解を映像化。本人の確認後、AIエージェントがStudioで投稿・予約し、予約状態と日時を再確認 |
 | 学び場 | 利用・改善中 | 仲間との会話に使うチャット。引用返信、ピン留め、検索、ZIP添付、端末への履歴保存、PC復帰後の投稿取り込み |
 | [動画書類デスク](https://yousukesakamoto007.github.io/yosuke-sakamoto-ai-portfolio/engineering/video-document-desk/) | 架空書類で検証 | 撮影した領収書の確認、取引先別の集計、送付用下書きの作成 |
@@ -57,7 +59,7 @@ node --test projects/fx-trade-analytics/tests/analytics-core.test.js projects/re
 
 ## 公開用のサンプル素材
 
-- `assets/yatamori-sample.webp` は、八咫守のオフライン公開用デモを撮影した画像です。アプリ名・通信先・数値は架空です。本人が課題と確認方針を決め、AIエージェントが実装を支援しました。
+- `assets/yatamori-sample.webp` は八咫守の初期版をオフラインで撮影した通信監視画面です。アプリ名・通信先・数値と、ページ内の「脅威・対処」の事例はすべて架空です。本人が課題と確認方針を決め、AIエージェントが実装を支援しました。実機のログや監視機能は公開ページに含みません。
 
 - `assets/youtube-workflow-demo.mp4` と `assets/youtube-workflow-poster.webp` は、公開用にPython・Pillow・FFmpegで作成した約7秒の無音動画と先頭画像です。架空の受付フローを使い、字幕と図の切り替わりを示します。
 

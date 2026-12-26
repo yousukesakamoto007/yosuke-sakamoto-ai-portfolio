@@ -157,6 +157,21 @@ test('Yatamori shows a fictional example only, with no live monitor or controls'
   assert.match(article('index.html'), /href="\.\/engineering\/product-work\/#yatamori"/);
   assert.match(article(detail), /Mori Sync/);
   assert.match(article(detail), /模擬テスト/);
+  const security = article(detail);
+  for (const page of ['index.html', detail]) {
+    assert.match(article(page), /不正アクセス/);
+    assert.match(article(page), /Microsoft Defender/);
+    assert.match(article(page), /AWS・Azureへの応用案/);
+  }
+  assert.match(security, /24時間ごとの再開操作は不要/);
+  assert.match(security, /脅威を検出[\s\S]*結果待ち[\s\S]*隔離を確認/);
+  assert.match(security, /同じ検出ID/);
+  assert.match(security, /処理結果を取得できない場合も、成功とは表示しません/);
+  assert.match(security, /Amazon GuardDuty[\s\S]*Amazon EventBridge/);
+  assert.match(security, /Microsoft Sentinel[\s\S]*プレイブック/);
+  assert.match(security, /クラウド環境での動作は未検証/);
+  assert.doesNotMatch(security, /\bon(?:click|load|error)\s*=|javascript:|<input\b/i);
+  assert.match(content('index.html'), /<dt><a href="\.\/engineering\/product-work\/#yatamori">PCのセキュリティ監視/);
   assert.deepEqual(publicFiles.filter(f => /yatamori|sentry|izanami/i.test(f)), ['assets/' + yatamori]);
 });
 
