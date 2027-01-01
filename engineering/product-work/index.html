@@ -1,7 +1,7 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="portfolio-version" content="portfolio-20261226-yatamori-scenes"><meta name="description" content="仲間とのやり取りに使っているチャット「学び場」、YouTube動画の制作・公開予約、記事公開、Job Radar、水鏡相場録、天音帖、PCのセキュリティ監視「八咫守」ほかの実装・検証記録。坂本陽介のポートフォリオ。"><title>実装と検証の記録 | 坂本陽介</title><link rel="stylesheet" href="../../assets/portfolio.css?v=20261226-scenes"></head><body>
 <a class="skip" href="#main">本文へ移動</a><header class="wrap header"><a class="brand" href="../../">YOSUKE SAKAMOTO</a><nav class="nav" aria-label="メインナビゲーション"><a href="../../#works">制作実績</a><a href="../../#demos">動くデモ</a><a href="../../#career">経歴</a></nav></header>
 <main id="main" class="wrap"><a class="back" href="../../">← ポートフォリオへ</a><section class="case-hero"><p class="eyebrow">制作記録 ／ 2026.12.26</p><h1>何を作り、<br>どこまで確かめたか。</h1><p class="lead">自社での制作記録、実装、検証記録から、公開できる内容をまとめました。必要な機能や制約は自分の業務から決め、設計・実装・テストにはAIエージェントの支援を受けています。それぞれの制作物について、確認できた範囲と現在の段階を記載しています。</p></section><nav class="jump" aria-label="制作物の詳細へ">
-  <a href="#youtube-production">YouTube制作・公開予約</a><a href="#chat">学び場</a><a href="#automation">記事公開</a><a href="#radar">Job Radar</a><a href="#trading">MT5・EA</a><a href="#mizukagami">水鏡相場録</a><a href="#analytics">YouTube分析</a><a href="#capture">写楽</a><a href="#kizashi">兆し</a><a href="#sumika">すみかマップ</a><a href="#shopping">買い物スコープ</a><a href="#world-clock">世界時計</a><a href="#amanecho">天音帖</a><a href="#yatamori">八咫守</a>
+  <a href="#youtube-production">YouTube制作・公開予約</a><a href="#chat">学び場</a><a href="#automation">記事公開</a><a href="#radar">Job Radar</a><a href="#trading">MT5・EA</a><a href="#mizukagami">水鏡相場録</a><a href="#analytics">YouTube分析</a><a href="#capture">写楽</a><a href="#kizashi">兆し</a><a href="#sumika">すみかマップ</a><a href="#shopping">買い物スコープ</a><a href="#usage-clock">時計・使用状況</a><a href="#world-clock">世界時計</a><a href="#amanecho">天音帖</a><a href="#yatamori">八咫守</a>
 </nav>
 <article id="youtube-production" class="case">
   <div class="case-head"><h2>YouTube動画の制作と公開予約</h2><span class="status">制作・予約に使用中</span></div>
@@ -67,14 +67,30 @@
   <div><h3>分からない送料をどう扱うか</h3><p>送料が読み取れた商品には総額を表示し、商品価格だけが分かる候補は分けて表示します。容量の異なる商品や送料未確認の候補が、送料込みの最安値に混ざらないかをテストしました。</p></div></div>
 </article>
 <article id="usage-clock" class="case">
-  <h2>時計・使用状況</h2>
-  <p>世界時計とCodexの使用枠を並べ、TiboさんのXでの予告を日本時間の該当日に表示します。日付未定なら通知だけを出します。</p>
-  <h3>カレンダーの架空例</h3>
-  <ul>
-    <li>月曜　回復履歴（実測）</li>
-    <li>水曜　参考予測（統計）</li>
-    <li>金曜　<strong>リセット予定</strong>（予告）</li>
-  </ul>
+  <div class="case-head"><h2>時計・使用状況</h2><span class="status">Windowsアプリ</span></div>
+  <div class="case-grid">
+    <div>
+      <h3>使用枠が戻る時期を見分ける</h3>
+      <p>世界時計とCodexの残量を並べて、次の作業をいつ始めるか考えられるようにしました。TiboさんがXで使用枠のリセットを予告したら、日本時間の該当日に「リセット予定」と表示します。日付が未定なら通知だけを出します。</p>
+      <p>予告の時点では予定が変わる可能性があります。週間枠が100%に戻ったことを観測して初めて、回復履歴に記録します。</p>
+      <p class="tech">Python / Windows　データ提供：<a href="https://codex-reset.com/">Codex Reset</a></p>
+    </div>
+    <figure class="clock-example">
+      <figcaption>時計・使用状況の架空例（冬時間）</figcaption>
+      <div class="clock-cities">
+        <span>日本<b>21:00</b></span>
+        <span>ロンドン<b>12:00</b></span>
+        <span>NY<b>07:00</b></span>
+      </div>
+      <label>週間枠の残り <strong>40%</strong><meter min="0" max="100" value="40">40%</meter></label>
+      <strong>1月のカレンダー（日本時間）</strong>
+      <div class="clock-days">
+        <div>5日<span>履歴</span>回復を観測</div>
+        <div>7日<span>予測</span>過去の統計</div>
+        <div>9日<span>リセット予定</span>Tiboさんの予告<br>18:00（未確定）</div>
+      </div>
+    </figure>
+  </div>
 </article>
 <article id="world-clock" class="case">
   <div class="case-head"><h2>世界時計ミニウィジェット</h2><span class="status">Windowsアプリ</span></div>

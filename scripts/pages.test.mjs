@@ -25,14 +25,24 @@ test('deployment contains only reviewed static runtime files', () => {
   const size = files => files.reduce((bytes, file) => bytes + statSync(join(output, file)).size, 0);
   const samples = [...amanecho.keys()].map(name => 'assets/' + name);
   const screens = [...yatamori.keys()].map(name => 'assets/' + name);
-  // Reserve 2 KB of the dashboard budget for the new gallery links and captions.
-  assert.ok(size(publicFiles.filter(file => !samples.includes(file) && !screens.includes(file))) < 1_232_000);
+  // Allow 3 KB for the static clock example, including responsive styles.
+  assert.ok(size(publicFiles.filter(file => !samples.includes(file) && !screens.includes(file))) < 1_235_000);
   assert.ok(size(samples) < 210_000);
   assert.ok(size(['assets/yatamori-sample.webp']) < 218_000);
   assert.ok(size(['assets/yatamori-warning.webp', 'assets/yatamori-action.webp']) < 260_000);
   assert.ok(size(screens) < 460_000);
   const video = 'assets/video-documents-sample.mp4';
   assert.ok(statSync(join(output, video)).size < 110_000);
+});
+
+test('clock preview distinguishes observations, forecasts and tentative notices', () => {
+  const detail = content('engineering/product-work/index.html');
+  assert.ok(content('index.html').includes('product-work/#usage-clock'));
+  assert.ok(detail.includes('href="#usage-clock"'));
+  const preview = detail.split('<article id="usage-clock"')[1].split('</article>')[0];
+  assert.match(preview, /架空例.*?日本.*?ロンドン.*?NY.*?週間枠の残り/s);
+  assert.match(preview, /回復を観測.*?過去の統計.*?リセット予定.*?未確定/s);
+  assert.ok(preview.includes('https://codex-reset.com/'));
 });
 
 test('links and assets resolve within the GitHub Pages project subpath', () => {

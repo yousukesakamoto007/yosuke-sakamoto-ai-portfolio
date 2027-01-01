@@ -42,3 +42,16 @@
 .guard-cloud{margin-top:24px;padding:18px;background:var(--sage);border-top:2px solid var(--blue);font-size:13px}
 .guard-cloud h4,.guard-cloud .case-grid p{margin:0}
 @media(max-width:830px){.guard-overview,#yatamori .case-grid,.case .guard-shots{grid-template-columns:1fr;gap:18px}}
+
+.clock-example{margin:0;padding:16px;background:var(--white);border:1px solid var(--line);border-radius:12px;font-size:13px}
+.clock-cities,.clock-days{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-top:12px}
+.clock-cities b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.clock-example meter{display:block;width:100%;margin:4px 0 18px}
+.clock-days div{background:var(--sage);color:#225c43;padding:8px 2px;border-radius:6px;font-size:12px}
+.clock-days div:nth-child(2){background:#f2eafb;color:#623a88}
+.clock-days div:last-child{background:#ffedd7;color:#893e08}
+.clock-days span{display:block;font-weight:bold}
+@media(max-width:480px){
+  .clock-days{grid-template-columns:1fr;text-align:left}
+  .clock-days span{display:inline;margin:0 8px}
+}
